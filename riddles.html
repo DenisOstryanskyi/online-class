@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Загадки на логіку — Зона відпочинку</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #64748b;
+      --accent: #7c3aed;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #4c1d95, #0f172a 75%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 14px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px;
+      width: 100%;
+      max-width: 460px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #7c3aed, #db2777);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 4px; font-size: 22px; font-weight: 900; }
+    .sub { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .box {
+      background: linear-gradient(160deg, #f5f3ff, #ede9fe);
+      border: 1.5px solid #c4b5fd;
+      border-radius: 18px;
+      padding: 24px 18px;
+      margin-bottom: 14px;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .cat {
+      font-size: 11px;
+      font-weight: 800;
+      color: #5b21b6;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .riddle-q { font-size: 17px; font-weight: 800; line-height: 1.45; color: #3b0764; }
+    .riddle-a {
+      margin-top: 14px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #166534;
+      display: none;
+    }
+    .row { display: flex; gap: 8px; }
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+    .btn:hover { filter: brightness(0.96); transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, #7c3aed, #6d28d9); color: #fff; box-shadow: 0 6px 14px rgba(124, 58, 237, 0.28); }
+    .btn-gray { background: #f1f5f9; color: var(--ink); border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">🧩 Зона відпочинку</div>
+    <h1>Загадки на логіку</h1>
+    <p class="sub">Перевір кмітливість на перерві з друзями</p>
+
+    <div class="box">
+      <div class="cat" id="r-num">Загадка №1</div>
+      <div class="riddle-q" id="riddle-q"></div>
+      <div class="riddle-a" id="riddle-a"></div>
+    </div>
+
+    <div class="row">
+      <button class="btn btn-gray" onclick="showAnswer()">Показати відповідь</button>
+      <button class="btn btn-primary" onclick="nextRiddle()">Інша загадка →</button>
+    </div>
+  </div>
+
+  <script>
+    const RIDDLES = [
+      ['Що можна бачити із заплющеними очима?', 'Сон!'],
+      ['Що стає більшим, якщо його перевернути догори дригом?', 'Число 6 (стає 9).'],
+      ['Який місяць найкоротший?', 'Травень (усього 7 літер) або лютий (28–29 днів).'],
+      ['Що належить тобі, але інші користуються цим частіше за тебе?', 'Твоє ім’я.'],
+      ['У кого є зуби, але він не кусається?', 'У гребінця або пилки.'],
+      ['Що може подорожувати світом, залишаючись в одному кутку?', 'Поштова марка.'],
+      ['Чим більше з неї береш, тим більшою вона стає. Що це?', 'Яма.'],
+      ['Скільки місяців у році мають 28 днів?', 'Усі 12 місяців!'],
+      ['Що завжди йде, але ніколи не приходить?', 'Час / Завтра.'],
+      ['На яке питання неможливо чесно відповісти «так»?', '«Ти спиш?»'],
+      ['Що стає вологим, поки сушить?', 'Рушник.'],
+      ['Яке слово завжди пишеться неправильно у словнику?', 'Слово «неправильно».'],
+      ['Що має міста, але без будинків; ліси, але без дерев; воду, але без риб?', 'Географічна карта.'],
+      ['Перед ким усі знімають капелюха?', 'Перед перукарем.'],
+      ['Що летить без крил, а плаче без очей?', 'Хмара.'],
+      ['Який ключ не відкриває жодного замка?', 'Нотний (скрипковий) ключ або журавлиний ключ.']
+    ];
+    let rIdx = 0;
+
+    function nextRiddle() {
+      rIdx = (rIdx + 1) % RIDDLES.length;
+      document.getElementById('r-num').textContent = `Загадка №${rIdx + 1} з ${RIDDLES.length}`;
+      document.getElementById('riddle-q').textContent = RIDDLES[rIdx][0];
+      const a = document.getElementById('riddle-a');
+      a.textContent = 'Відповідь: ' + RIDDLES[rIdx][1];
+      a.style.display = 'none';
+    }
+    function showAnswer() { document.getElementById('riddle-a').style.display = 'block'; }
+
+    rIdx = Math.floor(Math.random() * RIDDLES.length);
+    nextRiddle();
+  </script>
+</body>
+</html>
